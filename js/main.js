@@ -82,10 +82,14 @@ function updateControlStation() {
   const bypassVoltage = document.querySelector("#bypass-voltage");
   const motorAVolts = (supplyVoltage * steam) / 100;
   const motorBVolts = supplyVoltage - motorAVolts;
-  const activeMotors = motorButtons.filter((button) => button.getAttribute("aria-pressed") === "true").length;
-  const pressure = Math.round(18 + steam * 0.5 + activeMotors * 8);
-  const thermal = Math.max(0, 100 - Math.round(steam * 0.24) - activeMotors * 12);
-  const water = Math.max(0, 68 - Math.round(steam * 0.1) - activeMotors * 4);
+  const motorOneRunning = motorButtons[0].getAttribute("aria-pressed") === "true";
+  const motorTwoRunning = motorButtons[1].getAttribute("aria-pressed") === "true";
+  const motorOneLoad = motorOneRunning ? motorAVolts / supplyVoltage : 0;
+  const motorTwoLoad = motorTwoRunning ? motorBVolts / supplyVoltage : 0;
+  const totalMotorLoad = motorOneLoad + motorTwoLoad;
+  const pressure = Math.round(18 + steam * 0.5 + totalMotorLoad * 16);
+  const thermal = Math.max(0, 100 - Math.round(steam * 0.24 + totalMotorLoad * 24));
+  const water = Math.max(0, 68 - Math.round(steam * 0.1 + totalMotorLoad * 8));
 
   steamModule.style.setProperty("--wiper-pos", `${steam}%`);
   steamValue.value = `${steam}%`;
