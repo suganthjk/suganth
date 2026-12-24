@@ -14,8 +14,11 @@ const levelCaption = document.querySelector("#level-caption");
 const levelNames = ["Sulfur Flats · Upper Basin", "Emberworks · Pressure Fields"];
 let activeLevel = 0;
 const motorButtons = Array.from(document.querySelectorAll(".motor-toggle"));
+const steamModule = document.querySelector(".steam-module");
 const steamControl = document.querySelector("#steam-control");
 const steamValue = document.querySelector("#steam-value");
+const ventVoltage = document.querySelector("#vent-voltage");
+const bypassVoltage = document.querySelector("#bypass-voltage");
 const pressureGauge = document.querySelector("#pressure-gauge");
 const pressureValue = document.querySelector("#pressure-value");
 const pressureStatus = document.querySelector("#pressure-status");
@@ -26,8 +29,11 @@ const waterValue = document.querySelector("#water-value");
 
 if (
   motorButtons.length !== 2 ||
+  !steamModule ||
   !steamControl ||
   !steamValue ||
+  !ventVoltage ||
+  !bypassVoltage ||
   !pressureGauge ||
   !pressureValue ||
   !pressureStatus ||
@@ -70,12 +76,18 @@ window.addEventListener("keydown", (event) => {
 
 function updateControlStation() {
   const steam = Number(steamControl.value);
+  const supplyVoltage = 24;
+  const ventVolts = (supplyVoltage * steam) / 100;
+  const bypassVolts = supplyVoltage - ventVolts;
   const activeMotors = motorButtons.filter((button) => button.getAttribute("aria-pressed") === "true").length;
   const pressure = Math.round(18 + steam * 0.5 + activeMotors * 8);
   const thermal = Math.max(0, 100 - Math.round(steam * 0.24) - activeMotors * 12);
   const water = Math.max(0, 68 - Math.round(steam * 0.1) - activeMotors * 4);
 
+  steamModule.style.setProperty("--wiper-pos", `${steam}%`);
   steamValue.value = `${steam}%`;
+  ventVoltage.value = `${ventVolts.toFixed(1)}V`;
+  bypassVoltage.value = `${bypassVolts.toFixed(1)}V`;
   pressureValue.value = String(pressure);
   pressureGauge.setAttribute("aria-valuenow", String(pressure));
   pressureGauge.setAttribute("aria-valuetext", `${pressure} pounds per square inch`);

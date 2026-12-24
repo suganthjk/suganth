@@ -57,15 +57,30 @@
                 <span class="motor-state">Standby</span>
               </button>
             </section>
-            <section class="station-module steam-module" aria-labelledby="steam-label">
+            <section class="station-module steam-module" aria-labelledby="steam-label" style="--wiper-pos: 58%;">
               <div class="module-label">
                 <label id="steam-label" for="steam-control">Vent-steam potentiometer</label>
                 <output class="steam-value" id="steam-value" for="steam-control">58%</output>
               </div>
-              <input id="steam-control" type="range" min="0" max="100" value="58" aria-label="Vent steam output" aria-describedby="steam-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End A D">
+              <div class="potentiometer-track-wrap">
+                <div class="potentiometer-scale" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <input id="steam-control" type="range" min="0" max="100" value="58" aria-label="Vent steam potentiometer wiper position" aria-describedby="steam-help voltage-distribution" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End A D">
+              </div>
+              <div class="voltage-distribution" id="voltage-distribution" aria-live="polite">
+                <div class="voltage-bar" aria-hidden="true">
+                  <span class="voltage-leg-vent"></span>
+                  <span class="voltage-leg-bypass"></span>
+                </div>
+                <div class="voltage-readouts">
+                  <span>VENT <output id="vent-voltage" for="steam-control">13.9V</output></span>
+                  <span>BYPASS <output id="bypass-voltage" for="steam-control">10.1V</output></span>
+                </div>
+              </div>
               <div class="range-ends" id="steam-help">
-                <span>LOW · A / ←</span>
-                <span>→ / D · HIGH</span>
+                <span>MIN · A / ←</span>
+                <span>→ / D · MAX</span>
               </div>
             </section>
             <section class="station-module motor-module" aria-labelledby="motor-two-label">

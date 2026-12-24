@@ -332,11 +332,29 @@ canvas {
   color: #f2d18a;
 }
 
+.potentiometer-track-wrap {
+  position: relative;
+  padding-top: 6px;
+}
+
+.potentiometer-scale {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 7px;
+  pointer-events: none;
+}
+
+.potentiometer-scale span {
+  width: 1px;
+  height: 4px;
+  background: #53615b;
+}
+
 .steam-module input[type="range"] {
   display: block;
   width: 100%;
   height: 20px;
-  margin: 8px 0 2px;
+  margin: 2px 0;
   padding: 0;
   appearance: none;
   background: transparent;
@@ -347,7 +365,13 @@ canvas {
 .steam-module input[type="range"]::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 4px;
-  background: #39494a;
+  background: linear-gradient(
+    90deg,
+    #d29b62 0%,
+    #d29b62 var(--wiper-pos, 58%),
+    #39494a var(--wiper-pos, 58%),
+    #39494a 100%
+  );
 }
 
 .steam-module input[type="range"]::-moz-range-track {
@@ -390,6 +414,42 @@ canvas {
   outline: 2px solid #e6bd77;
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+.voltage-distribution {
+  margin: 4px 0 6px;
+}
+
+.voltage-bar {
+  display: flex;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #263536;
+  margin-bottom: 4px;
+}
+
+.voltage-leg-vent {
+  width: var(--wiper-pos, 58%);
+  background: #e6bd77;
+  transition: width 40ms linear;
+}
+
+.voltage-leg-bypass {
+  flex: 1;
+  background: #486465;
+}
+
+.voltage-readouts {
+  display: flex;
+  justify-content: space-between;
+  color: #9ab0a8;
+  font: 8px Consolas, monospace;
+  letter-spacing: 0.06em;
+}
+
+.voltage-readouts output {
+  color: #f2d18a;
 }
 
 .range-ends {
