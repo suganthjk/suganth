@@ -106,6 +106,31 @@ motorButtons.forEach((button) => {
   });
 });
 steamControl.addEventListener("input", updateControlStation);
+steamControl.addEventListener("keydown", (event) => {
+  const key = event.key.toLowerCase();
+  const directions = {
+    arrowdown: -1,
+    arrowleft: -1,
+    a: -1,
+    arrowright: 1,
+    arrowup: 1,
+    d: 1,
+  };
+
+  if (key === "home" || key === "end") {
+    event.preventDefault();
+    steamControl.value = key === "home" ? steamControl.min : steamControl.max;
+  } else if (key in directions) {
+    event.preventDefault();
+    const step = event.shiftKey ? 10 : 5;
+    const nextValue = Number(steamControl.value) + directions[key] * step;
+    steamControl.value = String(Math.max(Number(steamControl.min), Math.min(Number(steamControl.max), nextValue)));
+  } else {
+    return;
+  }
+
+  steamControl.dispatchEvent(new Event("input", { bubbles: true }));
+});
 updateControlStation();
 
 function render(timestamp) {

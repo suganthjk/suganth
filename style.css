@@ -335,10 +335,61 @@ canvas {
 .steam-module input[type="range"] {
   display: block;
   width: 100%;
-  height: 17px;
-  margin: 10px 0 4px;
-  accent-color: #d29b62;
+  height: 20px;
+  margin: 8px 0 2px;
+  padding: 0;
+  appearance: none;
+  background: transparent;
   cursor: ew-resize;
+  touch-action: none;
+}
+
+.steam-module input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: #39494a;
+}
+
+.steam-module input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: #39494a;
+}
+
+.steam-module input[type="range"]::-moz-range-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: #d29b62;
+}
+
+.steam-module input[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 21px;
+  margin-top: -8.5px;
+  appearance: none;
+  border: 1px solid #f2d18a;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, transparent 40%, #f2d18a 40% 60%, transparent 60%),
+    linear-gradient(#53615b, #263536);
+  box-shadow: 0 0 8px rgb(210 155 98 / 35%);
+}
+
+.steam-module input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 19px;
+  border: 1px solid #f2d18a;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, transparent 40%, #f2d18a 40% 60%, transparent 60%),
+    linear-gradient(#53615b, #263536);
+  box-shadow: 0 0 8px rgb(210 155 98 / 35%);
+}
+
+.steam-module input[type="range"]:focus-visible {
+  outline: 2px solid #e6bd77;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .range-ends {

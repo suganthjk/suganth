@@ -62,8 +62,11 @@
                 <label id="steam-label" for="steam-control">Vent-steam potentiometer</label>
                 <output class="steam-value" id="steam-value" for="steam-control">58%</output>
               </div>
-              <input id="steam-control" type="range" min="0" max="100" value="58" aria-label="Vent steam output">
-              <div class="range-ends" aria-hidden="true"><span>LOW FLOW</span><span>MAX FLOW</span></div>
+              <input id="steam-control" type="range" min="0" max="100" value="58" aria-label="Vent steam output" aria-describedby="steam-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End A D">
+              <div class="range-ends" id="steam-help">
+                <span>LOW · A / ←</span>
+                <span>→ / D · HIGH</span>
+              </div>
             </section>
             <section class="station-module motor-module" aria-labelledby="motor-two-label">
               <div class="module-label">
