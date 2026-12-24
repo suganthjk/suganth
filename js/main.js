@@ -146,7 +146,7 @@ steamControl.addEventListener("keydown", (event) => {
 updateControlStation();
 
 function render(timestamp) {
-  drawBasin(context, width, height, timestamp / 1000, activeLevel);
+  drawBasin(context, width, height, timestamp / 1000, activeLevel, Number(steamControl.value) / 100);
   window.requestAnimationFrame(render);
 }
 

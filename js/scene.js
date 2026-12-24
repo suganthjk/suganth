@@ -47,22 +47,26 @@ function polygon(context, points, fill, stroke) {
   }
 }
 
+let activeSteamRatio = 0.58;
+
 function drawSteam(context, x, y, time, palette, size = 1) {
+  const effectiveSize = size * (0.35 + activeSteamRatio * 1.15);
+  const alphaScale = 0.25 + activeSteamRatio * 0.95;
   for (let i = 0; i < 5; i += 1) {
     const phase = ((time * 0.62 + i * 0.67) % 3 + 3) % 3;
     const rise = phase / 3;
-    const drift = Math.sin(time * 1.1 + i * 1.8) * 15 * size;
+    const drift = Math.sin(time * 1.1 + i * 1.8) * 15 * effectiveSize;
     context.beginPath();
     context.ellipse(
       x + drift,
-      y - rise * 96 * size,
-      (7 + rise * 17) * size,
-      (13 + rise * 19) * size,
+      y - rise * 96 * effectiveSize,
+      (7 + rise * 17) * effectiveSize,
+      (13 + rise * 19) * effectiveSize,
       -0.2,
       0,
       Math.PI * 2,
     );
-    context.fillStyle = `rgba(${palette.steam}, ${0.19 * (1 - rise)})`;
+    context.fillStyle = `rgba(${palette.steam}, ${0.19 * alphaScale * (1 - rise)})`;
     context.fill();
   }
 }
@@ -386,7 +390,8 @@ function drawEmberworks(context, width, height, time, palette) {
   context.stroke();
 }
 
-export function drawBasin(context, width, height, time, level = 0) {
+export function drawBasin(context, width, height, time, level = 0, steamRatio = 0.58) {
+  activeSteamRatio = Math.max(0, Math.min(1, steamRatio));
   context.clearRect(0, 0, width, height);
   const palette = levels[level] ?? levels[0];
   if (level === 1) {
