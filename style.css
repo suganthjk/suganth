@@ -328,11 +328,45 @@ canvas {
   background: #d29b62;
 }
 
-.motor-voltage {
+.motor-toggle[data-state="running"] .motor-icon span {
+  animation: motor-spin var(--motor-speed, 1s) linear infinite;
+}
+
+.motor-toggle[data-state="undervolt"] {
+  border-color: #8c5a3c;
+}
+
+.motor-toggle[data-state="undervolt"] .motor-state {
+  color: #d9825b;
+}
+
+.motor-metrics {
   margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.motor-voltage {
   color: #f2d18a;
   font: 9px Consolas, monospace;
   letter-spacing: 0.05em;
+}
+
+.motor-speed {
+  color: #9ab0a8;
+  font: 8px Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+@keyframes motor-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .steam-value {

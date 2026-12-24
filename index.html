@@ -55,7 +55,10 @@
               <button class="motor-toggle" id="motor-one" type="button" aria-label="Toggle motor unit A" aria-pressed="false">
                 <span class="motor-icon" aria-hidden="true"><span></span></span>
                 <span class="motor-state">Standby</span>
-                <output class="motor-voltage" id="motor-one-voltage" for="steam-control motor-one">13.9V</output>
+                <span class="motor-metrics">
+                  <output class="motor-voltage" id="motor-one-voltage" for="steam-control motor-one">13.9V</output>
+                  <output class="motor-speed" id="motor-one-speed" for="steam-control motor-one">0 RPM</output>
+                </span>
               </button>
             </section>
             <section class="station-module steam-module" aria-labelledby="steam-label" style="--wiper-pos: 58%;">
@@ -92,7 +95,10 @@
               <button class="motor-toggle" id="motor-two" type="button" aria-label="Toggle motor unit B" aria-pressed="false">
                 <span class="motor-icon" aria-hidden="true"><span></span></span>
                 <span class="motor-state">Standby</span>
-                <output class="motor-voltage" id="motor-two-voltage" for="steam-control motor-two">10.1V</output>
+                <span class="motor-metrics">
+                  <output class="motor-voltage" id="motor-two-voltage" for="steam-control motor-two">10.1V</output>
+                  <output class="motor-speed" id="motor-two-speed" for="steam-control motor-two">0 RPM</output>
+                </span>
               </button>
             </section>
             <section class="station-module pressure-module" aria-labelledby="pressure-label">

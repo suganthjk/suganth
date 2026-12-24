@@ -20,6 +20,8 @@ const steamValue = document.querySelector("#steam-value");
 const ventVoltage = document.querySelector("#vent-voltage");
 const motorOneVoltage = document.querySelector("#motor-one-voltage");
 const motorTwoVoltage = document.querySelector("#motor-two-voltage");
+const motorOneSpeed = document.querySelector("#motor-one-speed");
+const motorTwoSpeed = document.querySelector("#motor-two-speed");
 const pressureGauge = document.querySelector("#pressure-gauge");
 const pressureValue = document.querySelector("#pressure-value");
 const pressureStatus = document.querySelector("#pressure-status");
@@ -36,6 +38,8 @@ if (
   !ventVoltage ||
   !motorOneVoltage ||
   !motorTwoVoltage ||
+  !motorOneSpeed ||
+  !motorTwoSpeed ||
   !pressureGauge ||
   !pressureValue ||
   !pressureStatus ||
@@ -79,11 +83,14 @@ window.addEventListener("keydown", (event) => {
 function updateControlStation() {
   const steam = Number(steamControl.value);
   const supplyVoltage = 24;
+  const minMotorVoltage = 6;
   const bypassVoltage = document.querySelector("#bypass-voltage");
   const motorAVolts = (supplyVoltage * steam) / 100;
   const motorBVolts = supplyVoltage - motorAVolts;
-  const motorOneRunning = motorButtons[0].getAttribute("aria-pressed") === "true";
-  const motorTwoRunning = motorButtons[1].getAttribute("aria-pressed") === "true";
+  const motorOnePressed = motorButtons[0].getAttribute("aria-pressed") === "true";
+  const motorTwoPressed = motorButtons[1].getAttribute("aria-pressed") === "true";
+  const motorOneRunning = motorOnePressed && motorAVolts >= minMotorVoltage;
+  const motorTwoRunning = motorTwoPressed && motorBVolts >= minMotorVoltage;
   const motorOneLoad = motorOneRunning ? motorAVolts / supplyVoltage : 0;
   const motorTwoLoad = motorTwoRunning ? motorBVolts / supplyVoltage : 0;
   const totalMotorLoad = motorOneLoad + motorTwoLoad;
@@ -111,11 +118,31 @@ function updateControlStation() {
   waterResource.textContent = `${water}%`;
   waterValue.value = `${water}%`;
 
-  motorButtons.forEach((button) => {
-    const isRunning = button.getAttribute("aria-pressed") === "true";
+  const motorConfigs = [
+    { button: motorButtons[0], volts: motorAVolts, pressed: motorOnePressed, running: motorOneRunning, speedEl: motorOneSpeed },
+    { button: motorButtons[1], volts: motorBVolts, pressed: motorTwoPressed, running: motorTwoRunning, speedEl: motorTwoSpeed },
+  ];
+
+  motorConfigs.forEach(({ button, volts, pressed, running, speedEl }) => {
     const status = button.querySelector(".motor-state");
     if (!status) throw new Error("A motor status indicator is missing.");
-    status.textContent = isRunning ? "Running" : "Standby";
+    if (!pressed) {
+      button.dataset.state = "standby";
+      status.textContent = "Standby";
+      speedEl.value = "0 RPM";
+    } else if (!running) {
+      button.dataset.state = "undervolt";
+      status.textContent = "Undervolt";
+      speedEl.value = "0 RPM";
+    } else {
+      const ratio = volts / supplyVoltage;
+      const rpm = Math.round(ratio * 2400);
+      const spinDuration = (1.6 - ratio * 1.2).toFixed(2);
+      button.dataset.state = "running";
+      button.style.setProperty("--motor-speed", `${spinDuration}s`);
+      status.textContent = "Running";
+      speedEl.value = `${rpm} RPM`;
+    }
   });
 }
 
