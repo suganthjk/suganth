@@ -94,6 +94,8 @@ h1 {
 }
 
 .game-frame {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
   border: 1px solid rgb(231 221 193 / 20%);
   border-radius: 5px;
@@ -105,6 +107,318 @@ canvas {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.control-station {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  padding: 11px 14px 12px;
+  border: 1px solid rgb(210 196 160 / 34%);
+  border-radius: 5px;
+  background: rgb(18 31 33 / 94%);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 28%), inset 0 1px rgb(255 255 255 / 5%);
+  backdrop-filter: blur(8px);
+}
+
+.station-header,
+.station-title,
+.module-label,
+.resource-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.station-header {
+  gap: 18px;
+}
+
+.station-title {
+  flex: 0 0 150px;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.station-kicker {
+  margin: 0;
+  color: #d29b62;
+  font: 8px Consolas, monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.station-title h2 {
+  margin: 0;
+  color: #f0ead9;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.resource-indicators {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  max-width: 550px;
+}
+
+.resource-item {
+  min-width: 0;
+}
+
+.resource-label {
+  margin-bottom: 4px;
+  color: #a4b2a9;
+  font: 8px Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.resource-label output {
+  color: #e7deca;
+  font-size: 9px;
+}
+
+.resource-item progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  appearance: none;
+  background: #334346;
+}
+
+.resource-item progress::-webkit-progress-bar {
+  border-radius: 4px;
+  background: #334346;
+}
+
+.resource-item progress::-webkit-progress-value {
+  border-radius: 4px;
+  background: #8cb99c;
+  transition: width 180ms ease;
+}
+
+.resource-item progress::-moz-progress-bar {
+  border-radius: 4px;
+  background: #8cb99c;
+}
+
+.station-controls {
+  display: grid;
+  grid-template-columns: minmax(116px, 1fr) minmax(190px, 1.65fr) minmax(116px, 1fr) minmax(104px, 0.95fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.station-module {
+  min-width: 0;
+  min-height: 77px;
+  padding: 8px 10px;
+  border: 1px solid rgb(202 216 199 / 11%);
+  border-radius: 3px;
+  background: rgb(255 255 255 / 3%);
+}
+
+.module-label {
+  gap: 5px;
+  color: #d2d7c8;
+  font: 8px Consolas, monospace;
+  letter-spacing: 0.07em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.unit-index,
+.pressure-status {
+  color: #84958b;
+  font-size: 7px;
+}
+
+.pressure-status[data-level="high"] {
+  color: #e18464;
+}
+
+.pressure-status[data-level="low"] {
+  color: #e1ba76;
+}
+
+.motor-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 7px;
+  padding: 4px 5px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #9eaaa2;
+  font: 9px Consolas, monospace;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.motor-toggle:hover,
+.motor-toggle:focus-visible {
+  outline: 1px solid rgb(210 155 98 / 55%);
+  outline-offset: 1px;
+}
+
+.motor-toggle[aria-pressed="true"] {
+  color: #f2d18a;
+}
+
+.motor-icon {
+  position: relative;
+  display: grid;
+  width: 30px;
+  height: 25px;
+  flex: 0 0 30px;
+  place-items: center;
+  border: 2px solid #71817a;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 3px rgb(16 28 30 / 75%);
+}
+
+.motor-icon::before,
+.motor-icon::after {
+  position: absolute;
+  width: 4px;
+  height: 7px;
+  background: #71817a;
+  content: "";
+}
+
+.motor-icon::before {
+  top: -5px;
+  left: 5px;
+}
+
+.motor-icon::after {
+  right: 5px;
+  bottom: -5px;
+}
+
+.motor-icon span {
+  width: 9px;
+  height: 9px;
+  border: 2px solid #96a399;
+  border-radius: 50%;
+}
+
+.motor-toggle[aria-pressed="true"] .motor-icon {
+  border-color: #d29b62;
+  box-shadow: 0 0 10px rgb(210 155 98 / 25%), inset 0 0 0 3px rgb(16 28 30 / 75%);
+}
+
+.motor-toggle[aria-pressed="true"] .motor-icon span {
+  border-color: #f2d18a;
+  background: #d29b62;
+}
+
+.steam-value {
+  color: #f2d18a;
+}
+
+.steam-module input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 17px;
+  margin: 10px 0 4px;
+  accent-color: #d29b62;
+  cursor: ew-resize;
+}
+
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  color: #758780;
+  font: 7px Consolas, monospace;
+  letter-spacing: 0.08em;
+}
+
+.pressure-module {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pressure-dial {
+  position: relative;
+  width: 53px;
+  height: 53px;
+  align-self: center;
+  margin-top: 4px;
+  border: 4px solid #354649;
+  border-radius: 50%;
+  background: radial-gradient(circle, #19292b 0 63%, #243639 65% 100%);
+  box-shadow: 0 0 0 1px rgb(216 204 171 / 15%), inset 0 0 8px rgb(0 0 0 / 55%);
+}
+
+.pressure-dial::before {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid transparent;
+  border-top-color: #8db99c;
+  border-left-color: #8db99c;
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-35deg);
+}
+
+.dial-needle {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 2px;
+  height: 19px;
+  border-radius: 2px;
+  background: #e5a56c;
+  box-shadow: 0 0 5px rgb(229 165 108 / 50%);
+  transform: translateX(-50%) rotate(var(--needle-angle, -20deg));
+  transform-origin: 50% 100%;
+  transition: transform 180ms ease;
+}
+
+.dial-hub {
+  position: absolute;
+  top: 23px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e5a56c;
+  transform: translateX(-50%);
+}
+
+.dial-reading {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #f0ead9;
+  font: 9px Consolas, monospace;
+}
+
+.dial-reading small {
+  color: #82948c;
+  font-size: 6px;
 }
 
 .game-footer {
@@ -140,5 +454,35 @@ canvas {
 
   .game-footer {
     font-size: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .control-station {
+    position: relative;
+    inset: auto;
+    padding: 12px;
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+
+  .station-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .station-title {
+    flex-basis: auto;
+  }
+
+  .resource-indicators {
+    width: 100%;
+    max-width: none;
+    gap: 9px;
+  }
+
+  .station-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

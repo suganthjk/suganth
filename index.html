@@ -25,6 +25,69 @@
       </header>
       <section class="game-frame" aria-label="Geyser Basin game">
         <canvas id="game-canvas" width="960" height="600" aria-label="Sulfur Flats, a sunlit geothermal basin with rocky platforms, steam vents, geysers, and field machinery"></canvas>
+        <aside class="control-station" aria-label="Basin control station">
+          <div class="station-header">
+            <div class="station-title">
+              <p class="station-kicker">Pressure works</p>
+              <h2>Control station</h2>
+            </div>
+            <div class="resource-indicators" aria-label="Basin resources">
+              <div class="resource-item">
+                <div class="resource-label"><span>Thermal</span><output id="thermal-value" for="steam-control motor-one motor-two">84%</output></div>
+                <progress id="thermal-resource" max="100" value="84" aria-label="Thermal reserve">84%</progress>
+              </div>
+              <div class="resource-item">
+                <div class="resource-label"><span>Water</span><output id="water-value" for="steam-control motor-one motor-two">62%</output></div>
+                <progress id="water-resource" max="100" value="62" aria-label="Water reserve">62%</progress>
+              </div>
+              <div class="resource-item">
+                <div class="resource-label"><span>Mineral</span><output id="mineral-value" for="steam-control motor-one motor-two">32%</output></div>
+                <progress id="mineral-resource" max="100" value="32" aria-label="Mineral reserve">32%</progress>
+              </div>
+            </div>
+          </div>
+          <div class="station-controls">
+            <section class="station-module motor-module" aria-labelledby="motor-one-label">
+              <div class="module-label">
+                <span id="motor-one-label">Motor unit A</span>
+                <span class="unit-index">01</span>
+              </div>
+              <button class="motor-toggle" id="motor-one" type="button" aria-label="Toggle motor unit A" aria-pressed="false">
+                <span class="motor-icon" aria-hidden="true"><span></span></span>
+                <span class="motor-state">Standby</span>
+              </button>
+            </section>
+            <section class="station-module steam-module" aria-labelledby="steam-label">
+              <div class="module-label">
+                <label id="steam-label" for="steam-control">Vent-steam potentiometer</label>
+                <output class="steam-value" id="steam-value" for="steam-control">58%</output>
+              </div>
+              <input id="steam-control" type="range" min="0" max="100" value="58" aria-label="Vent steam output">
+              <div class="range-ends" aria-hidden="true"><span>LOW FLOW</span><span>MAX FLOW</span></div>
+            </section>
+            <section class="station-module motor-module" aria-labelledby="motor-two-label">
+              <div class="module-label">
+                <span id="motor-two-label">Motor unit B</span>
+                <span class="unit-index">02</span>
+              </div>
+              <button class="motor-toggle" id="motor-two" type="button" aria-label="Toggle motor unit B" aria-pressed="false">
+                <span class="motor-icon" aria-hidden="true"><span></span></span>
+                <span class="motor-state">Standby</span>
+              </button>
+            </section>
+            <section class="station-module pressure-module" aria-labelledby="pressure-label">
+              <div class="module-label">
+                <span id="pressure-label">Basin pressure</span>
+                <span class="pressure-status" id="pressure-status">NOMINAL</span>
+              </div>
+              <div class="pressure-dial" id="pressure-gauge" role="meter" aria-label="Basin pressure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="47">
+                <span class="dial-needle" aria-hidden="true"></span>
+                <span class="dial-hub" aria-hidden="true"></span>
+                <span class="dial-reading"><output id="pressure-value" for="steam-control motor-one motor-two">47</output><small>PSI</small></span>
+              </div>
+            </section>
+          </div>
+        </aside>
       </section>
       <footer class="game-footer">
         <span id="level-caption">SULFUR FLATS · UPPER BASIN</span>

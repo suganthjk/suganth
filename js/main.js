@@ -13,6 +13,31 @@ const levelButtons = document.querySelectorAll(".level-button");
 const levelCaption = document.querySelector("#level-caption");
 const levelNames = ["Sulfur Flats · Upper Basin", "Emberworks · Pressure Fields"];
 let activeLevel = 0;
+const motorButtons = Array.from(document.querySelectorAll(".motor-toggle"));
+const steamControl = document.querySelector("#steam-control");
+const steamValue = document.querySelector("#steam-value");
+const pressureGauge = document.querySelector("#pressure-gauge");
+const pressureValue = document.querySelector("#pressure-value");
+const pressureStatus = document.querySelector("#pressure-status");
+const thermalResource = document.querySelector("#thermal-resource");
+const thermalValue = document.querySelector("#thermal-value");
+const waterResource = document.querySelector("#water-resource");
+const waterValue = document.querySelector("#water-value");
+
+if (
+  motorButtons.length !== 2 ||
+  !steamControl ||
+  !steamValue ||
+  !pressureGauge ||
+  !pressureValue ||
+  !pressureStatus ||
+  !thermalResource ||
+  !thermalValue ||
+  !waterResource ||
+  !waterValue
+) {
+  throw new Error("Unable to initialize the basin control station.");
+}
 
 function setLevel(level) {
   activeLevel = level;
@@ -42,6 +67,46 @@ window.addEventListener("keydown", (event) => {
     setLevel(Number(event.key) - 1);
   }
 });
+
+function updateControlStation() {
+  const steam = Number(steamControl.value);
+  const activeMotors = motorButtons.filter((button) => button.getAttribute("aria-pressed") === "true").length;
+  const pressure = Math.round(18 + steam * 0.5 + activeMotors * 8);
+  const thermal = Math.max(0, 100 - Math.round(steam * 0.24) - activeMotors * 12);
+  const water = Math.max(0, 68 - Math.round(steam * 0.1) - activeMotors * 4);
+
+  steamValue.value = `${steam}%`;
+  pressureValue.value = String(pressure);
+  pressureGauge.setAttribute("aria-valuenow", String(pressure));
+  pressureGauge.setAttribute("aria-valuetext", `${pressure} pounds per square inch`);
+  pressureGauge.style.setProperty("--needle-angle", `${-110 + pressure * 2.2}deg`);
+  pressureStatus.textContent = pressure >= 75 ? "HIGH" : pressure < 30 ? "LOW" : "NOMINAL";
+  pressureStatus.dataset.level = pressure >= 75 ? "high" : pressure < 30 ? "low" : "nominal";
+
+  thermalResource.value = thermal;
+  thermalResource.textContent = `${thermal}%`;
+  thermalValue.value = `${thermal}%`;
+  waterResource.value = water;
+  waterResource.textContent = `${water}%`;
+  waterValue.value = `${water}%`;
+
+  motorButtons.forEach((button) => {
+    const isRunning = button.getAttribute("aria-pressed") === "true";
+    const status = button.querySelector(".motor-state");
+    if (!status) throw new Error("A motor status indicator is missing.");
+    status.textContent = isRunning ? "Running" : "Standby";
+  });
+}
+
+motorButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const isRunning = button.getAttribute("aria-pressed") === "true";
+    button.setAttribute("aria-pressed", String(!isRunning));
+    updateControlStation();
+  });
+});
+steamControl.addEventListener("input", updateControlStation);
+updateControlStation();
 
 function render(timestamp) {
   drawBasin(context, width, height, timestamp / 1000, activeLevel);
