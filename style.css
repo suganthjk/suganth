@@ -27,11 +27,11 @@ body {
   width: min(100%, 1000px);
 }
 
-.game-header,
-.game-footer {
+.game-header {
   display: flex;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
+  gap: 20px;
 }
 
 .game-header {
@@ -39,7 +39,6 @@ body {
 }
 
 .eyebrow,
-.status,
 .game-footer {
   font-family: Consolas, monospace;
   text-transform: uppercase;
@@ -60,20 +59,38 @@ h1 {
   line-height: 1;
 }
 
-.status {
-  margin: 0 0 4px;
-  color: #9eaca3;
-  font-size: 10px;
+.level-select {
+  display: flex;
+  gap: 7px;
 }
 
-.status-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
+.level-button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgb(231 221 193 / 20%);
+  border-radius: 3px;
+  background: rgb(255 255 255 / 3%);
+  color: #aab8ae;
+  font: 11px Consolas, monospace;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.level-button:hover,
+.level-button:focus-visible {
+  border-color: #d29b62;
+  color: #f0ead9;
+}
+
+.level-button.is-active {
+  border-color: #d29b62;
+  background: rgb(210 155 98 / 13%);
+  color: #f0ead9;
+}
+
+.level-number {
   margin-right: 7px;
-  border-radius: 50%;
-  background: #d29b62;
-  box-shadow: 0 0 10px rgb(210 155 98 / 60%);
+  color: #d29b62;
 }
 
 .game-frame {
@@ -91,18 +108,34 @@ canvas {
 }
 
 .game-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 14px 4px 0;
   color: #80928b;
   font-size: 9px;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 600px) {
   body {
     padding: 24px 14px;
   }
 
-  .status {
-    font-size: 8px;
+  .game-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .level-select {
+    width: 100%;
+  }
+
+  .level-button {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 10px;
   }
 
   .game-footer {

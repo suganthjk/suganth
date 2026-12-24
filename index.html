@@ -11,17 +11,24 @@
     <main class="game-shell">
       <header class="game-header">
         <div>
-          <p class="eyebrow">A geothermal wilderness</p>
+          <p class="eyebrow">Geothermal field guide</p>
           <h1>Geyser Basin</h1>
         </div>
-        <p class="status"><span class="status-dot"></span> FIELD NOTES · 01</p>
+        <nav class="level-select" aria-label="Choose a basin level">
+          <button class="level-button is-active" type="button" data-level="0" aria-pressed="true">
+            <span class="level-number">01</span> Sulfur Flats
+          </button>
+          <button class="level-button" type="button" data-level="1" aria-pressed="false">
+            <span class="level-number">02</span> Emberworks
+          </button>
+        </nav>
       </header>
       <section class="game-frame" aria-label="Geyser Basin game">
-        <canvas id="game-canvas" width="960" height="600" aria-label="An animated geothermal basin with steaming pools and a geyser"></canvas>
+        <canvas id="game-canvas" width="960" height="600" aria-label="Sulfur Flats, a sunlit geothermal basin with rocky platforms, steam vents, geysers, and field machinery"></canvas>
       </section>
       <footer class="game-footer">
-        <span>YELLOWSTONE · 44°25′ N</span>
-        <span>THE BASIN IS ALIVE</span>
+        <span id="level-caption">SULFUR FLATS · UPPER BASIN</span>
+        <span>SELECT A FIELD SITE · 1 / 2</span>
       </footer>
     </main>
     <script type="module" src="js/main.js"></script>
