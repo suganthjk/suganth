@@ -328,6 +328,13 @@ canvas {
   background: #d29b62;
 }
 
+.motor-voltage {
+  margin-left: auto;
+  color: #f2d18a;
+  font: 9px Consolas, monospace;
+  letter-spacing: 0.05em;
+}
+
 .steam-value {
   color: #f2d18a;
 }

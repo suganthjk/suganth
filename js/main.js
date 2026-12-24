@@ -18,7 +18,8 @@ const steamModule = document.querySelector(".steam-module");
 const steamControl = document.querySelector("#steam-control");
 const steamValue = document.querySelector("#steam-value");
 const ventVoltage = document.querySelector("#vent-voltage");
-const bypassVoltage = document.querySelector("#bypass-voltage");
+const motorOneVoltage = document.querySelector("#motor-one-voltage");
+const motorTwoVoltage = document.querySelector("#motor-two-voltage");
 const pressureGauge = document.querySelector("#pressure-gauge");
 const pressureValue = document.querySelector("#pressure-value");
 const pressureStatus = document.querySelector("#pressure-status");
@@ -33,7 +34,8 @@ if (
   !steamControl ||
   !steamValue ||
   !ventVoltage ||
-  !bypassVoltage ||
+  !motorOneVoltage ||
+  !motorTwoVoltage ||
   !pressureGauge ||
   !pressureValue ||
   !pressureStatus ||
@@ -77,8 +79,9 @@ window.addEventListener("keydown", (event) => {
 function updateControlStation() {
   const steam = Number(steamControl.value);
   const supplyVoltage = 24;
-  const ventVolts = (supplyVoltage * steam) / 100;
-  const bypassVolts = supplyVoltage - ventVolts;
+  const bypassVoltage = document.querySelector("#bypass-voltage");
+  const motorAVolts = (supplyVoltage * steam) / 100;
+  const motorBVolts = supplyVoltage - motorAVolts;
   const activeMotors = motorButtons.filter((button) => button.getAttribute("aria-pressed") === "true").length;
   const pressure = Math.round(18 + steam * 0.5 + activeMotors * 8);
   const thermal = Math.max(0, 100 - Math.round(steam * 0.24) - activeMotors * 12);
@@ -86,8 +89,10 @@ function updateControlStation() {
 
   steamModule.style.setProperty("--wiper-pos", `${steam}%`);
   steamValue.value = `${steam}%`;
-  ventVoltage.value = `${ventVolts.toFixed(1)}V`;
-  bypassVoltage.value = `${bypassVolts.toFixed(1)}V`;
+  ventVoltage.value = `${motorAVolts.toFixed(1)}V`;
+  if (bypassVoltage) bypassVoltage.value = `${motorBVolts.toFixed(1)}V`;
+  motorOneVoltage.value = `${motorAVolts.toFixed(1)}V`;
+  motorTwoVoltage.value = `${motorBVolts.toFixed(1)}V`;
   pressureValue.value = String(pressure);
   pressureGauge.setAttribute("aria-valuenow", String(pressure));
   pressureGauge.setAttribute("aria-valuetext", `${pressure} pounds per square inch`);

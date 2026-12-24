@@ -55,6 +55,7 @@
               <button class="motor-toggle" id="motor-one" type="button" aria-label="Toggle motor unit A" aria-pressed="false">
                 <span class="motor-icon" aria-hidden="true"><span></span></span>
                 <span class="motor-state">Standby</span>
+                <output class="motor-voltage" id="motor-one-voltage" for="steam-control motor-one">13.9V</output>
               </button>
             </section>
             <section class="station-module steam-module" aria-labelledby="steam-label" style="--wiper-pos: 58%;">
@@ -74,8 +75,8 @@
                   <span class="voltage-leg-bypass"></span>
                 </div>
                 <div class="voltage-readouts">
-                  <span>VENT <output id="vent-voltage" for="steam-control">13.9V</output></span>
-                  <span>BYPASS <output id="bypass-voltage" for="steam-control">10.1V</output></span>
+                  <span>MOTOR A <output id="vent-voltage" for="steam-control">13.9V</output></span>
+                  <span>MOTOR B <output id="bypass-voltage" for="steam-control">10.1V</output></span>
                 </div>
               </div>
               <div class="range-ends" id="steam-help">
@@ -91,6 +92,7 @@
               <button class="motor-toggle" id="motor-two" type="button" aria-label="Toggle motor unit B" aria-pressed="false">
                 <span class="motor-icon" aria-hidden="true"><span></span></span>
                 <span class="motor-state">Standby</span>
+                <output class="motor-voltage" id="motor-two-voltage" for="steam-control motor-two">10.1V</output>
               </button>
             </section>
             <section class="station-module pressure-module" aria-labelledby="pressure-label">
